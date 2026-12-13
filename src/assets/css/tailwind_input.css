@@ -2,8 +2,7 @@
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme
-{
+@theme {
         --font-mono: monospace;
         --animate-blink: blink 1s step-end infinite;
 
@@ -16,13 +15,13 @@
 
 @layer base {
         :root { 
-                --sudoku-foreground: #000000; 
-                --sudoku-background: #FFFFFF;
+                --sudoku_foreground: #000000; 
+                --sudoku_background: #FFFFFF;
         }
 
         html.dark { 
-                --sudoku-foreground: #FFFFFF; 
-                --sudoku-background: #000000; 
+                --sudoku_foreground: #FFFFFF; 
+                --sudoku_background: #000000; 
         }
 
         main {
@@ -57,21 +56,21 @@
                 border-color: currentColor;
         }
 
-        .sudoku-board {
-                --grid-line-soft: color-mix(in srgb, var(--sudoku-foreground) 35%, transparent);
-                --peer-tint: color-mix(in srgb, var(--sudoku-foreground) 8%, transparent);
+        .sudoku_board {
+                --grid-line-soft: color-mix(in srgb, var(--sudoku_foreground) 35%, transparent);
+                --peer-tint: color-mix(in srgb, var(--sudoku_foreground) 8%, transparent);
                 display: grid;
                 grid-template-columns: repeat(9, 1fr);
                 grid-template-rows: repeat(9, 1fr);
                 width: min(100%, 28rem);
                 aspect-ratio: 1;
-                border: 2px solid var(--sudoku-foreground);
-                color: var(--sudoku-foreground);
+                border: 2px solid var(--sudoku_foreground);
+                color: var(--sudoku_foreground);
                 user-select: none;
                 -webkit-user-select: none;
         }
 
-        .sudoku-cell {
+        .sudoku_cell {
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -86,80 +85,80 @@
                 -webkit-tap-highlight-color: transparent;
         }
 
-        .sudoku-cell:nth-child(9n) {
+        .sudoku_cell:nth-child(9n) {
                 border-right: 0;
         }
 
-        .sudoku-cell:nth-child(n + 73) {
+        .sudoku_cell:nth-child(n + 73) {
                 border-bottom: 0;
         }
 
-        .sudoku-cell:nth-child(9n + 3),
-        .sudoku-cell:nth-child(9n + 6) {
-                border-right: 2px solid var(--sudoku-foreground);
+        .sudoku_cell:nth-child(9n + 3),
+        .sudoku_cell:nth-child(9n + 6) {
+                border-right: 2px solid var(--sudoku_foreground);
         }
 
-        .sudoku-cell:nth-child(n + 19):nth-child(-n + 27),
-        .sudoku-cell:nth-child(n + 46):nth-child(-n + 54) {
-                border-bottom: 2px solid var(--sudoku-foreground);
+        .sudoku_cell:nth-child(n + 19):nth-child(-n + 27),
+        .sudoku_cell:nth-child(n + 46):nth-child(-n + 54) {
+                border-bottom: 2px solid var(--sudoku_foreground);
         }
 
-        .sudoku-given {
+        .sudoku_given {
                 font-weight: 700;
         }
 
-        .sudoku-peer {
+        .sudoku_peer {
                 background: var(--peer-tint);
         }
 
-        .sudoku-wrong {
+        .sudoku_wrong {
                 text-decoration: underline;
                 text-decoration-thickness: 2px;
                 text-underline-offset: 0.2em;
         }
 
-        .sudoku-selection,
-        .sudoku-button:active {
-                background: var(--sudoku-foreground);
-                color: var(--sudoku-background);
+        .sudoku_selection,
+        .sudoku_button:active {
+                background: var(--sudoku_foreground);
+                color: var(--sudoku_background);
         }
 
-        .sudoku-pad {
+        .sudoku_pad {
                 display: grid;
                 grid-template-columns: repeat(5, 1fr);
                 gap: 0.5rem;
                 width: min(100%, 28rem);
         }
 
-        .sudoku-button {
+        .sudoku_button {
                 height: 3rem;
                 font-size: 1.125rem;
-                border: 1px solid var(--sudoku-foreground);
+                border: 1px solid var(--sudoku_foreground);
                 cursor: pointer;
                 touch-action: manipulation;
                 -webkit-tap-highlight-color: transparent;
         }
 
         @media (hover: hover) {
-                .sudoku-button:hover {
-                        background: var(--sudoku-foreground);
-                        color: var(--sudoku-background);
+                .sudoku_button:hover {
+                        background: var(--sudoku_foreground);
+                        color: var(--sudoku_background);
                 }
         }
 
-        .sudoku-link {
+        .sudoku_link {
                 padding: 0.5rem 0; 
                 cursor: pointer; 
                 touch-action: manipulation;
         }
 
-        .sudoku-status {
+        .sudoku_status {
                 min-height: 1.25rem;
         }
 
-        .sudoku-cell:focus-visible,
-        .sudoku-button:focus-visible {
-                outline: 2px solid var(--sudoku-foreground);
+        .sudoku_cell:focus-visible,
+        .sudoku_button:focus-visible {
+                outline: 2px solid var(--sudoku_foreground);
                 outline-offset: -4px;
         }
 }
