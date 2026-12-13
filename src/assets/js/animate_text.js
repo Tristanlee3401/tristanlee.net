@@ -26,3 +26,5 @@ function typingTick() {
 	typing.step = -typing.step;
 	return PAUSE_MS;
 }
+
+animateText("hello, world");
