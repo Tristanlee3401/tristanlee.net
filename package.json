@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts":
   {
-	"start": "npx @tailwindcss/cli -i ./src/assets/css/tailwind-input.css -o ./src/assets/css/styles.css --watch & eleventy --serve",
-	"build": "npx @tailwindcss/cli -i ./src/assets/css/tailwind-input.css -o ./src/assets/css/styles.css && eleventy",
-	"sync": "npx @tailwindcss/cli -i ./src/assets/css/tailwind-input.css -o ./src/assets/css/styles.css && eleventy && rsync -avh --delete _site/ /var/www/html/"
+	"start": "npx @tailwindcss/cli -i ./src/assets/css/tailwind_input.css -o ./src/assets/css/styles.css --watch & eleventy --serve",
+	"build": "npx @tailwindcss/cli -i ./src/assets/css/tailwind_input.css -o ./src/assets/css/styles.css && eleventy",
+	"sync": "npx @tailwindcss/cli -i ./src/assets/css/tailwind_input.css -o ./src/assets/css/styles.css && eleventy && rsync -avh --delete _site/ /var/www/html/"
   },
   "keywords": [],
   "author": "Tristan Lee",
