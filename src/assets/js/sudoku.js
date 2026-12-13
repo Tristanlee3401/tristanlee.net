@@ -148,7 +148,7 @@ function drawCell(element, index) {
         const value = state.current[index];
         element.className = cellClass(index);
         element.textContent = value || '';
-        element.setAttribute('aria_label', `row ${row(index) + 1} column ${column(index) + 1}, ${value || 'empty'}`);
+        element.setAttribute('aria-label', `row ${row(index) + 1} column ${column(index) + 1}, ${value || 'empty'}`);
 }
 
 function render() {
@@ -176,7 +176,7 @@ function onBoardClick(event) {
 }
 
 function onPadClick(event) {
-        const button = event.target.closest('[data_digit]');
+        const button = event.target.closest('[data-digit]');
 
         if (!button) 
                 return;
