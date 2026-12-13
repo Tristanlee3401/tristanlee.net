@@ -30,29 +30,29 @@ title: Tristan Lee
                                 sudoku 数独
                         </h2>
 
-                        <button type="button" id="sudoku-new"
-                                class="sudoku-link font-mono text-sm hover:underline">new/</button>
-                        <button type="button" id="sudoku-check"
-                                class="sudoku-link font-mono text-sm hover:underline">check/</button>
-                        <span id="sudoku-meta" class="font-mono text-sm text-gray-500"></span>
+                        <button type="button" id="sudoku_new"
+                                class="sudoku_link font-mono text-sm hover:underline">new/</button>
+                        <button type="button" id="sudoku_check"
+                                class="sudoku_link font-mono text-sm hover:underline">check/</button>
+                        <span id="sudoku_meta" class="font-mono text-sm text-gray-500"></span>
                 </div>
 
-                <div id="sudoku-board" class="sudoku-board" role="group" aria-label="sudoku board"></div>
+                <div id="sudoku_board" class="sudoku_board" role="group" aria_label="sudoku board"></div>
 
-                <p id="sudoku-status" class="sudoku-status font-mono text-sm mt-3 mb-3" role="status"
+                <p id="sudoku_status" class="sudoku_status font-mono text-sm mt-3 mb-3" role="status"
                         aria-live="polite"></p>
 
-                <div id="sudoku-pad" class="sudoku-pad mb-6">
-                        <button type="button" class="sudoku-button" data-digit="1">1</button>
-                        <button type="button" class="sudoku-button" data-digit="2">2</button>
-                        <button type="button" class="sudoku-button" data-digit="3">3</button>
-                        <button type="button" class="sudoku-button" data-digit="4">4</button>
-                        <button type="button" class="sudoku-button" data-digit="5">5</button>
-                        <button type="button" class="sudoku-button" data-digit="6">6</button>
-                        <button type="button" class="sudoku-button" data-digit="7">7</button>
-                        <button type="button" class="sudoku-button" data-digit="8">8</button>
-                        <button type="button" class="sudoku-button" data-digit="9">9</button>
-                        <button type="button" class="sudoku-button" data-digit="0" aria-label="delete">del</button>
+                <div id="sudoku_pad" class="sudoku_pad mb-6">
+                        <button type="button" class="sudoku_button" data_digit="1">1</button>
+                        <button type="button" class="sudoku_button" data_digit="2">2</button>
+                        <button type="button" class="sudoku_button" data_digit="3">3</button>
+                        <button type="button" class="sudoku_button" data_digit="4">4</button>
+                        <button type="button" class="sudoku_button" data_digit="5">5</button>
+                        <button type="button" class="sudoku_button" data_digit="6">6</button>
+                        <button type="button" class="sudoku_button" data_digit="7">7</button>
+                        <button type="button" class="sudoku_button" data_digit="8">8</button>
+                        <button type="button" class="sudoku_button" data_digit="9">9</button>
+                        <button type="button" class="sudoku_button" data_digit="0" aria_label="delete">del</button>
                 </div>
         </div>
 
@@ -79,4 +79,5 @@ title: Tristan Lee
         <hr class="border-black dark:border-white mb-6">
 </div>
 
+<script type="module" src="{{ '/assets/js/animate_text.js' | url }}"></script>
 <script type="module" src="{{ '/assets/js/sudoku.js' | url }}"></script>

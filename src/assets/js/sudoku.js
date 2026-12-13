@@ -7,9 +7,9 @@
 const API_URL = 'https://sudoku-api.vercel.app/api/dosuku';
 
 const $ = (id) => document.getElementById(id);
-const boardElement = $('sudoku-board');
-const statusElement = $('sudoku-status');
-const metaElement = $('sudoku-meta');
+const boardElement = $('sudoku_board');
+const statusElement = $('sudoku_status');
+const metaElement = $('sudoku_meta');
 
 const state = {
         given: [],
@@ -127,19 +127,19 @@ function setStatus(text) {
 }
 
 function cellClass(index) {
-        const cells = ['sudoku-cell'];
+        const cells = ['sudoku_cell'];
 
         if (state.given[index] > 0) 
-                cells.push('sudoku-given');
+                cells.push('sudoku_given');
 
         if (index === state.selection) 
-                cells.push('sudoku-selection');
+                cells.push('sudoku_selection');
 
         if (index !== state.selection && state.selection >= 0 && isPeer(index, state.selection)) 
-                cells.push('sudoku-peer');
+                cells.push('sudoku_peer');
 
         if (state.checked && isWrong(index)) 
-                cells.push('sudoku-wrong');
+                cells.push('sudoku_wrong');
 
         return cells.join(' ');
 }
@@ -148,7 +148,7 @@ function drawCell(element, index) {
         const value = state.current[index];
         element.className = cellClass(index);
         element.textContent = value || '';
-        element.setAttribute('aria-label', `row ${row(index) + 1} column ${column(index) + 1}, ${value || 'empty'}`);
+        element.setAttribute('aria_label', `row ${row(index) + 1} column ${column(index) + 1}, ${value || 'empty'}`);
 }
 
 function render() {
@@ -158,13 +158,13 @@ function render() {
 function makeCell(_, index) {
         const element = document.createElement('button');
         element.type = 'button';
-        element.className = 'sudoku-cell';
+        element.className = 'sudoku_cell';
         element.dataset.index = index;
         return element;
 }
 
 function onBoardClick(event) {
-        const cell = event.target.closest('.sudoku-cell');
+        const cell = event.target.closest('.sudoku_cell');
 
         if (!cell) 
                 return;
@@ -176,7 +176,7 @@ function onBoardClick(event) {
 }
 
 function onPadClick(event) {
-        const button = event.target.closest('[data-digit]');
+        const button = event.target.closest('[data_digit]');
 
         if (!button) 
                 return;
@@ -209,9 +209,9 @@ const cells = Array.from({ length: 81 }, makeCell);
 boardElement.append(...cells);
 
 boardElement.addEventListener('click', onBoardClick);
-$('sudoku-pad').addEventListener('click', onPadClick);
-$('sudoku-new').addEventListener('click', newGame);
-$('sudoku-check').addEventListener('click', check);
+$('sudoku_pad').addEventListener('click', onPadClick);
+$('sudoku_new').addEventListener('click', newGame);
+$('sudoku_check').addEventListener('click', check);
 document.addEventListener('keydown', onKey);
 document.addEventListener('click', onOutsideClick);
 
