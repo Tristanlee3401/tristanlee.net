@@ -29,6 +29,3 @@ function toggleTheme() {
 
 setTheme(currentTheme());
 root.style.setProperty("--nav-height", document.querySelector("nav").offsetHeight + "px");
-
-if (document.getElementById("text"))
-	animateText("hello,world");
