@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const DIARY_DIR = path.join(__dirname, "src/diary");
-const OUTPUT = path.join(__dirname, "src/_data/diaryLinks.json");
+const OUTPUT = path.join(__dirname, "src/_data/diary_links.json");
 const MAX_RETRIES = 3;
 const ONE_DAY_MS = 86400000;
 const MODEL = "deepseek-chat";
@@ -64,7 +64,7 @@ function loadExisting() {
 	try {
 		return JSON.parse(fs.readFileSync(OUTPUT, "utf8"));
 	} catch {
-		console.warn("WARN: diaryLinks.json corrupted, restarting");
+		console.warn("WARN: diary_links.json corrupted, restarting");
 		return {};
 	}
 }
