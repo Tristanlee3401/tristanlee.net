@@ -1,78 +1,63 @@
 const html = document.documentElement
 const button = document.getElementById('themeToggle');
 
-document.addEventListener('DOMContentLoaded', function()
-{
+document.addEventListener('DOMContentLoaded', function() {
 	const savedTheme = localStorage.getItem('theme');
 
-	if (savedTheme === 'dark')
-	{
+	if (savedTheme === 'dark') {
 		html.classList.add('dark');
 	}
 
 	// Set initial button label
-	if (button)
-	{
-		if (html.classList.contains('dark'))
-		{
+	if (button) {
+		if (html.classList.contains('dark')) {
 			button.textContent = '「阴 dark」';
 		}
-		else
-		{
+		else {
 			button.textContent = '「阳 light」';
 		}
 	}
 
 	const nav = document.querySelector('nav');
-	if (nav)
-	{
+	if (nav) {
 		document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
 	}
 	// Start animation if on index
-	if (document.getElementById("text"))
-	{
+	if (document.getElementById("text")) {
 		animateText("hello, world");
 	}
 });
 
-function toggleTheme()
-{
+function toggleTheme() {
 	const itWasDark = html.classList.contains('dark');
 
 	html.classList.toggle('dark');
 	
 	// Saves new theme to localStorage
-	if (itWasDark)
-	{
+	if (itWasDark) {
 		localStorage.setItem('theme', 'light');
 	}
-	else
-	{
+	else {
 		localStorage.setItem('theme', 'dark');
 	}
 
 	// Updates button text label
-	if (button) 
-	{
-		if (itWasDark)
-		{
+	if (button) {
+		if (itWasDark) {
 			button.textContent = '「阳 light」';
 		}
-		else
-		{
+		else {
 			button.textContent = '「阴 dark」';
 		}
 	}
 }
 
-function isValidEmail(email)
-{
+function isValidEmail(email) {
     const emailRegex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return emailRegex.test(email);
 }
 
-function submitForm()
-{
+function submitForm() {
     const nameField = document.getElementById('name');
     const emailField = document.getElementById('email');
     const messageField = document.getElementById('message');
@@ -106,54 +91,26 @@ function submitForm()
     messageField.value = '';
 }
 
-function animateText(text)
-{
-	const element = document.getElementById("text");
-	let 
-		i = 0, 
-		erase = false, 
-		pause = false;
+const TYPE_MS = 150;
+const PAUSE_MS = 4000;
+const typing = { text: "", length: 0, step: 1 };
 
-	function typeRate()
-	{
-		// Case 1 : Pause
-		if (pause)
-		{
-			return;
-		}
+function animateText(text) {
+	typing.text = text;
+	typingLoop();
+}
 
-		// Case 2 : Erase
-		if (erase)
-		{
-			element.textContent = text.slice(0, --i);
-			if (i === 0)
-			{
-				pause = true;
-				setTimeout(startPauseTime, 4000)
-			}
-		}
-		// Case 3 : Type
-		else
-		{
-			element.textContent = text.slice(0, ++i);
-			if (i === text.length)
-			{
-				pause = true;
-				setTimeout(endPauseTime,4000);
-			}
-		}
-	}
-	setInterval(typeRate,150);
+function typingLoop() {
+	setTimeout(typingLoop, typingTick());
+}
 
-	function startPauseTime()
-	{
-		erase = false;
-		pause = false;
-	}
+function typingTick() {
+	typing.length += typing.step;
+	document.getElementById("text").textContent = typing.text.slice(0, typing.length);
 
-	function endPauseTime()
-	{
-		erase = true;
-		pause = false;
-	}
+	if (typing.length > 0 && typing.length < typing.text.length)
+		return TYPE_MS;
+
+	typing.step = -typing.step;
+	return PAUSE_MS;
 }
