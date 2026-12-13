@@ -47,7 +47,7 @@ layout: tailwind.liquid
 		{% endif %}
 	</nav>
 	{% assign currentDate = page.date | date: "%Y-%m-%d" %}
-		{% assign links = diaryLinks[currentDate] %}
+		{% assign links = diary_links[currentDate] %}
 		{% if links %}
 			<div class="mt-6 flex flex-col">
 				<span style="text-decoration:underline">related</span>
