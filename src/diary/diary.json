@@ -1,5 +1,5 @@
 {
-  "layout": "entry.liquid",
+  "layout": "diary_entry.liquid",
   "tags": "diary",
   "permalink": "/diary/{{ page.fileSlug }}/"
 }
