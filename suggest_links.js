@@ -16,7 +16,7 @@ const API_URL = "https://api.deepseek.com/v1/chat/completions";
 const API_KEY = process.env.DEEPSEEK_API_KEY;
 const MODEL = "deepseek-chat";
 const MAX_RETRIES = 3;
-const ONE_DAY_MS = 86400000;
+const DAY_MS = 86400000;
 const ENTRY_FILE = /^\d{4}-\d{2}-\d{2}\.md$/;
 
 function die(message) {
@@ -75,7 +75,7 @@ function needs_links(date, links, dates, force_date) {
 }
 
 function day_offset(date, days) {
-	return new Date(Date.parse(date) + days * ONE_DAY_MS).toISOString().slice(0, 10);
+	return new Date(Date.parse(date) + days * DAY_MS).toISOString().slice(0, 10);
 }
 
 function candidates(entry, entries) {
